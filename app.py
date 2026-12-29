@@ -39,16 +39,10 @@ app = Flask(__name__)
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
-INSTANCE_DIR = os.path.join(
-    BASE_DIR,
-    "instance"
-)
+# Vercel allows temporary file storage in /tmp
+INSTANCE_DIR = "/tmp/instance"
 
-UPLOAD_FOLDER = os.path.join(
-    BASE_DIR,
-    "static",
-    "uploads"
-)
+UPLOAD_FOLDER = "/tmp/uploads"
 
 os.makedirs(INSTANCE_DIR, exist_ok=True)
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
